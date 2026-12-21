@@ -7,7 +7,7 @@ import numpy as np
 from fastapi.middleware.cors import CORSMiddleware
 import tempfile
 from paddleocr import PaddleOCR
-
+from PIL import Image
 
 app = FastAPI()
 
@@ -83,6 +83,9 @@ def ocr(file: UploadFile = File(...)):
         tmp.write(file.file.read())   # the uploads byes onto disk
         path =tmp.name  # remember where it is
     try:
+        img = Image.open(path)
+        img.thumbnail((1247,1247))
+        img.save(path)
         result = ocr_engine.predict(path)
         lines = []
         for res in result:
